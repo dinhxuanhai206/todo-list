@@ -5,11 +5,16 @@
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
-html,
+@variant dark (&:where(.dark, .dark *));
+
+html {
+  @apply bg-white dark:bg-gray-950;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
 body {
   @apply bg-white dark:bg-gray-950;
-
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
 }
